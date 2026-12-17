@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Statistika</title>
+<script>window.__h=location.hash</script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#05070f;--tx:#f5f7ff;--m:#8e98b8;--b:rgba(255,255,255,.09);--sp:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.2,.8,.2,1);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;color:var(--tx);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(104px + env(safe-area-inset-bottom,0px));min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before,body::after{content:"";position:fixed;z-index:-1;width:70vmax;height:70vmax;border-radius:50%;filter:blur(70px);opacity:.5;animation:fl 18s ease-in-out infinite alternate}
+body::before{background:radial-gradient(#2563eb,transparent 65%);top:-30vmax;left:-25vmax}
+body::after{background:radial-gradient(#7c3aed,transparent 65%);bottom:-35vmax;right:-30vmax;animation-delay:-9s}
+@keyframes fl{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+h1{font-size:34px;font-weight:800;letter-spacing:-.8px;margin:2px 0 0;background:linear-gradient(120deg,#fff,#9db8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hi{color:var(--m);font-size:14px}.up{color:var(--m);font-size:12px;margin:4px 0 12px}
+.seg{position:relative;display:flex;padding:3px;margin:10px 0 14px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid var(--b)}
+.seg button{position:relative;z-index:1;flex:1;padding:8px 0;border:0;background:none;color:var(--m);font:inherit;font-size:13px;font-weight:600;transition:color .25s}
+.seg button.on{color:#fff}
+.thumb{position:absolute;top:3px;bottom:3px;left:0;border-radius:11px;background:linear-gradient(135deg,#3b82f6,#7c3aed);box-shadow:0 4px 14px rgba(99,102,241,.45);transition:transform .45s var(--sp),width .45s var(--sp)}
+.chip{padding:7px 14px;border-radius:20px;border:1px solid var(--b);background:rgba(255,255,255,.06);color:var(--m);font:inherit;font-size:13px;font-weight:600;transition:transform .2s var(--sp),background .3s}
+.chip:active{transform:scale(.92)}.chip.on{background:linear-gradient(135deg,#3b82f6,#7c3aed);color:#fff;border-color:transparent}
+.card{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid var(--b);border-radius:22px;padding:14px 16px;margin-bottom:12px;-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .25s var(--sp)}
+.card:active{transform:scale(.985)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.grid .card{margin:0;overflow:hidden}
+.k small{color:var(--m);font-size:12px;font-weight:600}.k b{display:block;font-size:28px;font-weight:700;letter-spacing:-.5px;margin:2px 0 4px;font-variant-numeric:tabular-nums}
+.sp{width:100%;height:28px;display:block}
+h2{font-size:15px;font-weight:700;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+.tip{color:var(--m);font-size:12px;min-height:18px;margin-top:4px}
+svg{display:block;width:100%;touch-action:none}
+.leg{display:flex;gap:14px;font-size:12px;color:var(--m);margin-top:6px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.don{display:flex;align-items:center;gap:16px}.don svg{width:120px;flex:none}.don ul{list-style:none;padding:0;margin:0;flex:1}.don li{display:flex;justify-content:space-between;margin:7px 0}
+.hrs{display:flex;align-items:flex-end;gap:3px;height:90px}
+.hrs i{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(#2dd4bf,#3b82f6);min-height:2px;transform-origin:bottom;animation:gr .8s var(--sp) both;animation-delay:calc(var(--i,0)*22ms);transition:filter .2s}
+.hrs i.on{background:#fff}.hrs i:active{filter:brightness(1.5)}
+.r{margin:10px 0}.r div{display:flex;justify-content:space-between;gap:8px}.r div span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.r em{font-style:normal;color:var(--m);font-size:12px}
+.bar{height:6px;border-radius:3px;margin-top:5px;background:linear-gradient(90deg,#2dd4bf,#8b5cf6);animation:w 1s var(--ease) both}
+input{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--b);background:rgba(255,255,255,.07);color:var(--tx);font:inherit;margin-bottom:10px;outline:none;transition:box-shadow .25s,border-color .25s}
+input:focus{border-color:#6d8bff;box-shadow:0 0 0 3px rgba(99,130,255,.25)}
+.th{display:flex;gap:8px;margin-bottom:10px}.e{color:var(--m);padding:8px 0}
+.tb{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;padding:5px;border-radius:26px;background:rgba(18,24,44,.6);-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);border:1px solid var(--b);box-shadow:0 12px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1)}
+.ind{position:absolute;top:5px;bottom:5px;left:0;border-radius:21px;background:rgba(120,140,255,.25);transition:transform .5s var(--sp),width .5s var(--sp)}
+.tb button{position:relative;flex:1;background:none;border:0;color:var(--m);font:inherit;font-size:11px;font-weight:600;padding:7px 0;transition:color .3s,transform .2s var(--sp)}
+.tb button b{display:block;font-size:20px;transition:transform .45s var(--sp)}
+.tb button.on{color:#fff}.tb button.on b{transform:translateY(-1px) scale(1.18)}.tb button:active{transform:scale(.9)}
+@keyframes in{from{opacity:0;transform:translateY(22px) scale(.97)}}
+#app.an>*{animation:in .7s var(--ease) both;animation-delay:calc(var(--i,0)*80ms)}
+.dr{stroke-dasharray:1;animation:dr 1.3s var(--ease) both}@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.fd{animation:fi 1.4s ease both}@keyframes fi{from{opacity:0}}
+.ds{animation:dd 1.2s var(--ease) both}@keyframes dd{from{stroke-dasharray:0 251.3}}
+@keyframes gr{from{transform:scaleY(0)}}@keyframes w{from{width:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<h1>Statistika</h1>
+<div class="seg" id="seg"></div><div id="app"></div>
+<div class="tb" id="tb"></div>
+<script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=s=>document.querySelector(s);
+if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand()}
+let D=null;
+try{const b=new URLSearchParams((window.__h||"").slice(1)).get("d");if(b){const p=b.replace(/-/g,"+").replace(/_/g,"/");const bin=atob(p+"=".repeat((4-p.length%4)%4));D=JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))))}}catch(e){}
+const demo=!D;
+if(demo){const d=[];for(let i=29;i>=0;i--){d.push([new Date(Date.now()-i*864e5).toISOString().slice(5,10),20+Math.round(30*Math.abs(Math.sin(i/4)))+i%7*3,15+Math.round(25*Math.abs(Math.cos(i/5)))+i%5*2])}
+D={u:"namuna",d,h:Array.from({length:24},(_,i)=>Math.round(4+40*Math.exp(-((i-15)**2)/20)+i%3*2)),
+c:[["Ali","private",120,95],["Guruh A","group",60,210],["Yangiliklar","channel",0,180],["Vali","private",70,64],["Savdo","channel",0,90]],
+p:[["Ali",95,120],["Vali",64,70],["Sardor",40,22]],k:[["Yangiliklar","channel",""],["Guruh A","group",""],["Savdo","channel",""]]}}
+const TZ=-new Date().getTimezoneOffset()/60,TN={private:"Shaxsiy",group:"Guruh",channel:"Kanal"};
+let tab="home",P=30,Q="",S="t",F="all";
+const days=()=>P?D.d.slice(-P):D.d,sum=(a,i)=>a.reduce((x,r)=>x+r[i],0);
+const fmt=n=>n.toLocaleString("uz").replace(/\u00a0/g," ");
+function spark(v,col){const mx=Math.max(...v,1),n=Math.max(v.length-1,1);return `<svg class="sp" viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M${v.map((y,i)=>(i*100/n).toFixed(1)+","+(28-26*y/mx).toFixed(1)).join("L")}" fill="none" stroke="${col}" stroke-width="2" class="dr" pathLength="1"/></svg>`}
+function chart(ds){const W=340,H=150,n=ds.length,mx=Math.max(...ds.map(r=>Math.max(r[1],r[2])),1);
+const X=i=>n>1?5+i*(W-10)/(n-1):W/2,Y=v=>H-14-(H-30)*v/mx,L=k=>ds.map((r,i)=>(i?"L":"M")+X(i)+","+Y(r[k])).join("");
+return `<svg id="ch" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2dd4bf" stop-opacity=".4"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></linearGradient></defs><path d="${L(1)}L${X(n-1)},${H-14}L${X(0)},${H-14}Z" fill="url(#gg)" class="fd"/><path d="${L(1)}" fill="none" stroke="#2dd4bf" stroke-width="2.5" stroke-linecap="round" class="dr" pathLength="1"/><path d="${L(2)}" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round" class="dr" pathLength="1"/><line id="cl" y1="4" y2="${H-14}" stroke="#fff" stroke-opacity=".35" style="display:none"/></svg>`}
+function bindChart(ds){const s=$("#ch");if(!s)return;const W=340,n=ds.length;
+const mv=e=>{const r=s.getBoundingClientRect();let i=Math.round(((e.clientX-r.left)/r.width*W-5)/(W-10)*(n-1));i=Math.max(0,Math.min(n-1,i));const x=n>1?5+i*(W-10)/(n-1):W/2,l=$("#cl");l.setAttribute("x1",x);l.setAttribute("x2",x);l.style.display="";$("#tip").textContent=`${ds[i][0]} · yozgan: ${ds[i][1]} · kelgan: ${ds[i][2]}`};
+s.addEventListener("pointerdown",mv);s.addEventListener("pointermove",mv)}
+function donut(){const t={};D.c.forEach(r=>t[r[1]]=(t[r[1]]||0)+r[2]+r[3]);const tot=Object.values(t).reduce((a,b)=>a+b,0)||1,col={private:"#3b82f6",group:"#8b5cf6",channel:"#2dd4bf"};let off=0,s="",l="";
+for(const k in t){const len=251.3*t[k]/tot;s+=`<circle class="ds" cx="50" cy="50" r="40" fill="none" stroke="${col[k]||"#999"}" stroke-width="14" stroke-dasharray="${len} ${251.3-len}" stroke-dashoffset="${-off}" transform="rotate(-90 50 50)"/>`;off+=len;l+=`<li><span><i class="dot" style="background:${col[k]||"#999"}"></i>${TN[k]||k}</span><b>${Math.round(100*t[k]/tot)}%</b></li>`}
+return `<div class="don"><svg viewBox="0 0 100 100">${s}<text x="50" y="54" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">${fmt(tot)}</text></svg><ul>${l}</ul></div>`}
+function rows(a,f){const mx=Math.max(...a.map(r=>f(r)[1]),1);return a.length?a.map(r=>{const[x,v,s]=f(r);return `<div class="r"><div><span>${esc(x)}</span><span>${fmt(v)} <em>${s||""}</em></span></div><div class="bar" style="width:${Math.max(3,100*v/mx)}%"></div></div>`}).join(""):'<div class="e">Hozircha boʻsh</div>'}
+function home(){const ds=days(),o=sum(ds,1),i=sum(ds,2),hr=D.h.map((_,k)=>D.h[((k-TZ)%24+24)%24]),mx=Math.max(...hr,1);
+$("#app").innerHTML=`<div class="card"><h2>Kunlik faollik</h2>${chart(ds)}<div class="leg"><span><i class="dot" style="background:#2dd4bf"></i>Yozgan</span><span><i class="dot" style="background:#8b5cf6"></i>Kelgan</span></div><div class="tip" id="tip">Grafikni bosing yoki suring</div></div>
+<div class="card"><h2>Chat turlari</h2>${donut()}</div>
+<div class="card"><h2>Faol soatlar</h2><div class="hrs">${hr.map((v,k)=>`<i data-k="${k}" data-v="${v}" style="--i:${k};height:${Math.max(2,100*v/mx)}%"></i>`).join("")}</div><div class="tip" id="ht">Ustunni bosing (mahalliy vaqt)</div></div>`;
+bindChart(ds);document.querySelectorAll(".hrs i").forEach(e=>e.onclick=()=>{document.querySelectorAll(".hrs i").forEach(x=>x.classList.remove("on"));e.classList.add("on");$("#ht").textContent=`${String(e.dataset.k).padStart(2,"0")}:00 — ${e.dataset.v} ta xabar`})}
+function chats(){$("#app").innerHTML=`<input id="q" placeholder="Chat qidirish…" value="${esc(Q)}"><div class="th">${[["t","Jami"],["o","Yozgan"],["i","Kelgan"]].map(([k,n])=>`<button class="chip ${S==k?"on":""}" data-s="${k}">${n}</button>`).join("")}</div><div class="card" id="list"></div>`;
+$("#q").oninput=e=>{Q=e.target.value;fill()};document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{S=b.dataset.s;chats()});fill();
+function fill(){const v=x=>S=="o"?x[2]:S=="i"?x[3]:x[2]+x[3];$("#list").innerHTML=rows(D.c.filter(x=>x[0].toLowerCase().includes(Q.toLowerCase())).sort((a,b)=>v(b)-v(a)),x=>[x[0],v(x),TN[x[1]]||x[1]])}}
+function people(){$("#app").innerHTML=`<div class="card"><h2>Sizga eng koʻp yozganlar</h2>${rows(D.p,x=>[x[0],x[1],"sizga · "+x[2]+" siz"])}</div>`}
+function chans(){const a=D.k.filter(x=>F=="all"||x[1]==F);$("#app").innerHTML=`<div class="th">${[["all","Hammasi"],["channel","Kanal"],["group","Guruh"]].map(([k,n])=>`<button class="chip ${F==k?"on":""}" data-f="${k}">${n}</button>`).join("")}</div><div class="card"><h2>Kanal va guruhlar <em>${a.length}</em></h2>${a.length?a.map(x=>`<div class="r"><div><span>${esc(x[0])}</span><em>${TN[x[1]]||x[1]}${x[2]?" · "+esc(String(x[2]).slice(0,10)):""}</em></div></div>`).join(""):'<div class="e">Hozircha boʻsh</div>'}</div>`;
+document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{F=b.dataset.f;chans()})}
+const hp=()=>{try{Telegram.WebApp.HapticFeedback.selectionChanged()}catch(e){}};
+document.addEventListener("click",e=>{if(e.target.closest("button,.hrs i"))hp()});
+function countUp(){document.querySelectorAll("[data-n]").forEach(e=>{const n=+e.dataset.n,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1000);e.textContent=fmt(Math.round(n*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(f)})(t0)})}
+function ind(){const b=document.querySelector(".tb button.on"),i=$(".ind");if(b){i.style.width=b.offsetWidth+"px";i.style.transform="translateX("+b.offsetLeft+"px)"}}
+function thumb(){const b=document.querySelector(".seg button.on"),i=$(".thumb");if(b&&b.offsetWidth){i.style.width=b.offsetWidth+"px";i.style.transform="translateX("+b.offsetLeft+"px)"}}
+addEventListener("resize",()=>{ind();thumb()});
+function go(t){tab=t;const a=$("#app");a.classList.add("an");document.querySelectorAll(".tb button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));$("#seg").style.display=t=="home"?"":"none";({home,chats,people,chans})[t]();[...a.children].forEach((c,i)=>c.style.setProperty("--i",i));setTimeout(()=>a.classList.remove("an"),1300);ind();thumb();window.scrollTo(0,0)}
+$("#tb").innerHTML='<span class="ind"></span>'+[["home","📊","Bosh"],["chats","💬","Chatlar"],["people","👥","Odamlar"],["chans","📢","Kanallar"]].map(([t,i,n])=>`<button data-t="${t}"><b>${i}</b>${n}</button>`).join("");
+document.querySelectorAll(".tb button").forEach(b=>b.onclick=()=>go(b.dataset.t));
+$("#seg").innerHTML='<span class="thumb"></span>'+[[7,"7 kun"],[30,"30 kun"],[0,"Hammasi"]].map(([p,n])=>`<button data-p="${p}" class="${P==p?"on":""}">${n}</button>`).join("");
+document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{P=+b.dataset.p;document.querySelectorAll("[data-p]").forEach(x=>x.classList.toggle("on",x==b));thumb();home()});
+const u=window.Telegram&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user;
+go("home");
+</script></body></html>
