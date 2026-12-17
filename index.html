@@ -51,7 +51,7 @@ input:focus{border-color:#6d8bff;box-shadow:0 0 0 3px rgba(99,130,255,.25)}
 @keyframes gr{from{transform:scaleY(0)}}@keyframes w{from{width:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<h1>Statistika</h1>
+<h1>Statistika</h1><div class="up" id="up"></div>
 <div class="seg" id="seg"></div><div id="app"></div>
 <div class="tb" id="tb"></div>
 <script>
@@ -59,7 +59,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const $=s=>document.querySelector(s);
 if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand()}
 let D=null;
-try{const b=new URLSearchParams((window.__h||"").slice(1)).get("d");if(b){const p=b.replace(/-/g,"+").replace(/_/g,"/");const bin=atob(p+"=".repeat((4-p.length%4)%4));D=JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))))}}catch(e){}
+try{const b=new URLSearchParams((window.__h||"").slice(1)).get("d")||new URLSearchParams(location.search).get("d");if(b){const p=b.replace(/-/g,"+").replace(/_/g,"/");const bin=atob(p+"=".repeat((4-p.length%4)%4));D=JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))))}}catch(e){window.__e=String(e)}
 const demo=!D;
 if(demo){const d=[];for(let i=29;i>=0;i--){d.push([new Date(Date.now()-i*864e5).toISOString().slice(5,10),20+Math.round(30*Math.abs(Math.sin(i/4)))+i%7*3,15+Math.round(25*Math.abs(Math.cos(i/5)))+i%5*2])}
 D={u:"namuna",d,h:Array.from({length:24},(_,i)=>Math.round(4+40*Math.exp(-((i-15)**2)/20)+i%3*2)),
@@ -103,5 +103,6 @@ document.querySelectorAll(".tb button").forEach(b=>b.onclick=()=>go(b.dataset.t)
 $("#seg").innerHTML='<span class="thumb"></span>'+[[7,"7 kun"],[30,"30 kun"],[0,"Hammasi"]].map(([p,n])=>`<button data-p="${p}" class="${P==p?"on":""}">${n}</button>`).join("");
 document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{P=+b.dataset.p;document.querySelectorAll("[data-p]").forEach(x=>x.classList.toggle("on",x==b));thumb();home()});
 const u=window.Telegram&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user;
+$("#up").textContent=demo?("v3 · NAMUNA · url "+location.href.length+" belgi · d="+(new URLSearchParams(location.search).get("d")?"bor":"yoq")+(window.__e?" · xato: "+window.__e:"")):"Yangilangan: "+D.u;
 go("home");
 </script></body></html>
